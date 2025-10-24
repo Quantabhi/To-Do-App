@@ -32,11 +32,13 @@ p {
   font-size: 1rem;
 }
 
-/* Input & Button Container */
-#todo-input {
-  width: 320px;
+#todo-input,
+#date-input,
+#time-input {
+  display: inline-block;
+  width: 200px;
   padding: 10px 14px;
-  margin: 20px 0;
+  margin: 10px 5px; 
   border-radius: 8px;
   border: none;
   outline: none;
@@ -45,7 +47,9 @@ p {
   box-shadow: 0 0 8px rgba(0, 0, 0, 0.15);
 }
 
-#todo-input:focus {
+#todo-input:focus, 
+#date-input:focus, 
+#time-input:focus {
   box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
   transform: scale(1.02);
 }
@@ -75,7 +79,7 @@ p {
   list-style: none;
   margin-top: 30px;
   padding: 0;
-  width: 360px;
+  width: 560px;
   background: rgba(255, 255, 255, 0.15);
   border-radius: 16px;
   backdrop-filter: blur(12px);
@@ -85,14 +89,31 @@ p {
 
 /* Each Todo Item */
 #todo-list li {
+  font-weight: bold; 
+  background-color: whitesmoke;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;             
   padding: 12px 16px;
-  color:black; 
+  color: black;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   transition: background 0.3s ease;
 }
+
+#todo-list small {
+  margin: 0 10px;         /* ✅ spacing around deadline text */
+  font-size: 0.85rem;
+  color: #000;
+  opacity: 0.9;
+  flex-shrink: 0;         /* keeps the date text from shrinking */
+}
+
+#todo-list button {
+  margin-left: 10px;      /* space between deadline and delete */
+}
+
+
 
 #todo-list li:hover {
   background: rgba(255, 255, 255, 0.1);
@@ -129,7 +150,27 @@ p {
   transition: all 0.3s ease;
 }
 
+#todo-list small {
+  font-size: 0.85rem;
+  color: #000;   /* ✅ changed from #333 or #ddd to black */
+  margin-left: 28px;
+  opacity: 0.9;
+}
+/* 🔴 Overdue tasks */
+#todo-list small.overdue {
+  color: #ff4b5c;
+  font-weight: 600;
+}
 
+/* 🟢 Completed tasks */
+#todo-list li.completed span {
+  text-decoration: line-through;
+  color: #888;
+}
+
+#todo-list li.completed small {
+  color: #7ed957;
+}
 /* Completed Todo Animation */
 #todo-list li input[type="checkbox"]:checked + span {
   text-decoration: line-through;
@@ -165,3 +206,4 @@ p {
     width: 300px;
   }
 }
+

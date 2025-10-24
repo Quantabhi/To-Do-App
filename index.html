@@ -10,10 +10,17 @@
     <h1>Todo List</h1>
 
 <!-- input and button to add new todos -->
-<input type="text" id="todo-input" placeholder="Enter a todo and press Add or Enter">
+ <div class="input-group">
+<input type="text" id="todo-input" placeholder="Enter a ToDo">
+
+<!--! add date and time function -->
+<input type="date" id="date-input">
+<input type="time" id="time-input">
+
+</div>
+
 <button id="add-btn">Add</button>
-<ul id="todo-list">
-</ul>
+<ul id="todo-list"> </ul>
 
 <script src="script.js"></script>
 </body>
